@@ -1,0 +1,142 @@
+:root {
+  --bg: #FCCC7E;
+  /* page background */
+  --input-bg: #FFFBEB;
+  /* FFFBEB */
+  --ink: #363E40;
+  /* 363E40 */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.chat-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.chat-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.chat-messages {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.chat-input-bar {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: transparent;
+  padding: 16px;
+}
+
+.chat-input-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.chat-input {
+  flex: 1 1 auto;
+  background: var(--input-bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 16px;
+  outline: none;
+}
+
+.chat-input::placeholder {
+  color: rgba(54, 62, 64, 0.7);
+}
+
+.chat-send {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--input-bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.chat-send:hover {
+  filter: brightness(0.97);
+}
+
+.chat-send:active {
+  transform: scale(0.98);
+}
+
+/* Message bubbles */
+.msg {
+  width: 100%;
+  display: flex;
+}
+
+.msg-user {
+  justify-content: flex-end;
+}
+
+.msg-assistant {
+  justify-content: flex-start;
+}
+
+.msg-bubble {
+  max-width: 80%;
+  border-radius: 16px;
+  padding: 12px 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Assistant bubble: outline and text color 363E40, background FFFBEB */
+.msg-assistant .msg-bubble {
+  background: var(--input-bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+/* User bubble: background 363E40, text FFFBEB */
+.msg-user .msg-bubble {
+  background: var(--ink);
+  color: var(--input-bg);
+  border: 2px solid var(--ink);
+}
